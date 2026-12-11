@@ -8,8 +8,8 @@ import { adminRoutes } from "@/lib/routes";
 export default function AdminNav({ isAdmin = false }: { isAdmin?: boolean }) {
   const pathname = usePathname();
   return (
-    <nav aria-label="เมนูแอดมิน" className="-mx-1 flex gap-1 overflow-x-auto whitespace-nowrap text-sm">
-      {[...adminRoutes, ...(isAdmin ? [{ href: "/admin/reports", label: "รายงานร้าน" }, { href: "/admin/website", label: "แต่งหน้าเว็บ" }] : [])].map((r) => {
+    <nav aria-label="เมนูแอดมิน" className="-mx-1 flex items-center gap-1 overflow-x-auto whitespace-nowrap text-sm">
+      {[...adminRoutes, ...(isAdmin ? [{ href: "/admin/reports", label: "รายงาน" }, { href: "/admin/website", label: "หน้าเว็บ" }] : [])].map((r) => {
         const active = r.href === "/admin" ? pathname === "/admin" : pathname.startsWith(r.href);
         return (
           <Link
@@ -22,6 +22,9 @@ export default function AdminNav({ isAdmin = false }: { isAdmin?: boolean }) {
           </Link>
         );
       })}
+      <Link href="/admin/bookings/new" className="ml-auto shrink-0 rounded-full bg-cherry px-3 py-1.5 font-medium text-paper">
+        + สร้างการจอง
+      </Link>
     </nav>
   );
 }

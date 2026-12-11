@@ -5,8 +5,8 @@ export const customerRoutes = [
 ] as const;
 
 export const adminRoutes = [
-  { href: "/admin", label: "ภาพรวม" },
+  { href: "/admin", label: "วันนี้" },
   { href: "/admin/bookings", label: "การจอง" },
   { href: "/admin/calendar", label: "ปฏิทิน" },
-  { href: "/admin/inventory", label: "สต็อกชุด" },
+  { href: "/admin/inventory", label: "ชุดทั้งหมด" },
 ] as const;

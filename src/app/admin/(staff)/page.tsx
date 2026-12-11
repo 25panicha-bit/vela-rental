@@ -34,8 +34,8 @@ async function Dashboard() {
 
   const cards: { label: string; value: number; href: string; tone?: "alert" }[] = [
     { label: "รอชำระเงิน", value: waitingPayment.length, href: "/admin/bookings?status=pending_payment" },
-    { label: "เริ่มเช่าวันนี้", value: startsToday.length, href: "/admin/calendar" },
-    { label: "ครบกำหนดคืนวันนี้", value: endsToday.length, href: "/admin/calendar" },
+    { label: "ต้องส่งชุดวันนี้", value: startsToday.length, href: "/admin/calendar" },
+    { label: "ต้องรับคืนวันนี้", value: endsToday.length, href: "/admin/calendar" },
     { label: "ต้องคืนเงินลูกค้า", value: refundOwed.length, href: "/admin/bookings?status=cancelled", tone: "alert" },
   ];
 
