@@ -1,0 +1,224 @@
+/* Vela Wardrobe — Playful Vintage Boutique × Tactile Scrapbook
+   สีหลักอยู่ที่ :root (ใช้ทั้งหน้าลูกค้าและแอดมิน)
+   ลวดลาย/พื้นผิว (.vela-*) ใช้เฉพาะหน้าลูกค้า — แอดมินใช้สีเดียวกันแต่เรียบ เน้นใช้งาน */
+
+:root {
+  --cream: #f6efe1;
+  --paper: #fcf8ef;
+  --chambray: #7f9dc4;
+  --chambray-deep: #5f7fa9;
+  --sky: #d3e3f1;
+  --blush: #f5d6dc;
+  --pink: #e7a6b7;
+  --cherry: #a3182c;
+  --cherry-deep: #7f1022;
+  --cocoa: #5b3b2b;
+  --ink: #2f2a26;
+  --muted: #74685e;
+  --line: #e4d9c6;
+  --line-strong: #d3c4ab;
+}
+
+/* หน้าลูกค้า: เกรนกระดาษบาง ๆ บนพื้นครีม */
+.vela {
+  background-color: var(--cream);
+  color: var(--ink);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.27 0 0 0 0 0.2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.vela-script {
+  font-family: var(--font-vela-script), cursive;
+  font-weight: 400;
+}
+.vela-display {
+  font-family: var(--font-vela-display), Georgia, serif;
+}
+.vela-hand {
+  font-family: var(--font-vela-hand), cursive;
+}
+.vela-type {
+  font-family: var(--font-vela-type), ui-monospace, monospace;
+}
+
+/* ผ้าลินินสีฟ้า (หัวเว็บ) */
+.vela-linen {
+  background-color: var(--chambray);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgb(255 255 255 / 0.06) 0 1px,
+      transparent 1px 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgb(40 60 90 / 0.07) 0 1px,
+      transparent 1px 4px
+    );
+}
+
+/* ลายกิงแฮมฟ้า-ครีม */
+.vela-gingham {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(90deg, rgb(127 157 196 / 0.28) 50%, transparent 50%),
+    linear-gradient(rgb(127 157 196 / 0.28) 50%, transparent 50%);
+  background-size: 18px 18px;
+}
+
+/* ริ้วฟ้า-ครีม */
+.vela-stripe {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--sky) 0 14px,
+    var(--paper) 14px 28px
+  );
+}
+
+/* กระดาษสมุดมีเส้น + เส้นขอบแดง */
+.vela-lined {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 22px,
+      rgb(163 24 44 / 0.35) 22px 23px,
+      transparent 23px
+    ),
+    repeating-linear-gradient(
+      transparent 0 27px,
+      rgb(127 157 196 / 0.35) 27px 28px
+    );
+}
+
+/* การ์ดกระดาษ (เงาแบบกระดาษวางซ้อน) */
+.vela-card {
+  background: var(--paper);
+  box-shadow:
+    0 1px 0 rgb(0 0 0 / 0.04),
+    0 8px 18px -10px rgb(70 45 25 / 0.35);
+}
+
+/* ขอบกระดาษฉีก (ด้านล่าง) */
+.vela-torn {
+  --tear: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 6px),
+    96% 100%,
+    91% calc(100% - 5px),
+    85% 100%,
+    79% calc(100% - 6px),
+    73% 100%,
+    66% calc(100% - 4px),
+    60% 100%,
+    53% calc(100% - 6px),
+    47% 100%,
+    40% calc(100% - 5px),
+    34% 100%,
+    27% calc(100% - 6px),
+    20% 100%,
+    14% calc(100% - 4px),
+    8% 100%,
+    3% calc(100% - 6px),
+    0 100%
+  );
+  clip-path: var(--tear);
+}
+
+/* เทปวาชิ */
+.vela-tape {
+  position: absolute;
+  width: 86px;
+  height: 24px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgb(231 166 183 / 0.75) 0 7px,
+    rgb(252 248 239 / 0.75) 7px 14px
+  );
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0 2px,
+    #000 2px calc(100% - 2px),
+    transparent calc(100% - 2px)
+  );
+}
+.vela-tape-blue {
+  background: repeating-linear-gradient(
+    45deg,
+    rgb(127 157 196 / 0.7) 0 6px,
+    rgb(211 227 241 / 0.75) 6px 12px
+  );
+}
+
+/* บอร์ดสีน้ำตาลแบบรูปถ่ายสินค้าใน moodboard */
+.vela-board {
+  background-color: var(--cocoa);
+  background-image: linear-gradient(
+    135deg,
+    rgb(255 255 255 / 0.06),
+    transparent 40%,
+    rgb(0 0 0 / 0.12)
+  );
+}
+
+/* ป้ายห้อยราคา */
+.vela-tag {
+  background: var(--paper);
+  clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%);
+}
+
+/* วงกลมปากกาวาดมือ (วันที่เลือก) */
+.vela-circled {
+  border-radius: 48% 52% 45% 55% / 55% 45% 52% 48%;
+}
+
+/* ไฮไลต์ปากกาเน้นข้อความ (ช่วงวันที่เลือก) */
+.vela-highlight {
+  background: linear-gradient(
+    transparent 22%,
+    rgb(245 214 220 / 0.95) 22% 80%,
+    transparent 80%
+  );
+}
+
+/* ลูกไม้ขอบหยัก */
+.vela-scallop {
+  --s: 9px;
+  mask:
+    radial-gradient(var(--s) at 50% var(--s), #000 97%, transparent) 50%
+      calc(-1 * var(--s)) / calc(2 * var(--s)) 100% repeat-x,
+    linear-gradient(#000 0 0) 0 var(--s) / 100% 100% no-repeat;
+}
+
+.vela-focus:focus-visible {
+  outline: 2px dashed var(--cherry);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vela-wiggle:hover {
+    transform: rotate(-1.5deg) translateY(-1px);
+  }
+  .vela-wiggle {
+    transition: transform 160ms ease;
+  }
+}
+
+/* Defaults stay identical when no custom typography has been saved. */
+:root {
+  --font-vela-body: var(--font-choice-ibm);
+  --font-vela-script: var(--font-choice-pinyon);
+  --font-vela-display: var(--font-choice-playfair);
+  --font-vela-hand: var(--font-choice-sriracha);
+  --font-vela-type: var(--font-choice-courier);
+}
+.vela .vela-brand { font-family: var(--font-vela-brand, var(--font-vela-script)), var(--font-vela-body), cursive; }
+.vela .vela-script { font-family: var(--font-vela-script), var(--font-vela-body), cursive; }
+.vela .vela-display { font-family: var(--font-vela-display), var(--font-vela-body), serif; }
+.vela .vela-header a, .vela .vela-hero-card p { color: var(--on-header, #fcf8ef); }
+.vela .vela-primary-button { color: var(--on-accent, #fcf8ef); }
+.vela .vela-primary-button:hover { filter: brightness(.95); }
+
+.vela .vela-hand { font-family: var(--font-vela-hand), var(--font-vela-body), cursive; }
+.vela .vela-type { font-family: var(--font-vela-type), var(--font-vela-body), monospace; }

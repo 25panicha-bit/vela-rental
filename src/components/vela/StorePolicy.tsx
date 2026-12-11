@@ -1,0 +1,2 @@
+import {storePages} from '@/lib/website/store-pages';
+export default function StorePolicy({slug}:{slug:string}){const page=storePages[slug];return <><h1 className="wix-policy-title">{page.title}</h1><article className="wix-policy-body">{page.intro&&<p>{page.intro}</p>}{page.sections.map(s=><section key={s.title}><h2>{s.title}</h2><p>{s.text}</p></section>)}<p className="mt-8">ติดต่อร้าน: LINE OA Velabkk — @281srklq</p><a className="wix-button" href="https://line.me/R/ti/p/%40281srklq" target="_blank" rel="noreferrer">Chat with Velabkk ↗</a></article></>}

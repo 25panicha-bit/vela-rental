@@ -1,0 +1,40 @@
+/* Shared brand language, scoped to management so storefront/editor previews stay intact. */
+.vela-admin{--cream:#fff9f8;--paper:#fff;--ink:#51121b;--cherry:#6a0610;--cherry-deep:#50040c;--chambray:#e5a2b1;--chambray-deep:#6a0610;--blush:#f3dede;--pink:#f3dede;--sky:#fff0f2;--line:#ead8db;--line-strong:#d5b9be;--muted:#805c62;--font-vela-body:var(--font-choice-instrument);--font-vela-display:var(--font-choice-onest);font-family:var(--font-choice-instrument),var(--font-choice-ibm),sans-serif;color:var(--ink);background:var(--cream);min-height:100dvh;display:flex;flex-direction:column}
+.vela-admin h1,.vela-admin h2,.vela-admin h3{font-family:var(--font-choice-onest),var(--font-choice-ibm),sans-serif;letter-spacing:-.025em}
+.admin-brand-bar{background:#311d1f;color:#fffbed;padding:10px 20px;text-align:center;font-size:11px;letter-spacing:.18em}
+.admin-header{background:#fff;border-bottom:1px solid var(--line)}
+.admin-header-row{max-width:1200px;margin:auto;padding:22px 28px;display:flex;justify-content:space-between;align-items:center;gap:24px}
+.admin-logo{width:170px;height:auto}
+.admin-account{display:flex;align-items:center;gap:28px;flex-wrap:wrap;font-size:13px}
+.admin-shop-link{border:1px solid var(--line-strong);border-radius:8px;padding:10px 15px}
+.admin-shop-link:hover{background:var(--blush)}
+.admin-nav-wrap{max-width:1200px;margin:auto;padding:0 24px 15px}
+.vela-admin nav[aria-label="เมนูแอดมิน"]{gap:8px;padding:3px 4px}
+.vela-admin nav[aria-label="เมนูแอดมิน"] a{color:var(--ink);border-radius:8px;padding:11px 22px;min-height:44px}
+.vela-admin nav[aria-label="เมนูแอดมิน"] a:hover{background:#fff0f2}
+.vela-admin nav[aria-label="เมนูแอดมิน"] a[aria-current="page"]{background:var(--cherry);color:#fff}
+.admin-main{flex:1;padding:20px 0 40px}
+.admin-footer{padding:22px;text-align:center;border-top:1px solid var(--line);font-size:12px;color:var(--muted);background:#fff}
+.vela-admin .bg-black{background:var(--cherry)}
+.vela-admin .text-white{color:#fff}
+.vela-admin input:not([type=checkbox],[type=radio]),.vela-admin select,.vela-admin textarea{border-radius:8px;min-height:44px}
+.vela-admin button{cursor:pointer}
+.vela-admin button:disabled{cursor:not-allowed}
+.vela-admin :focus-visible{outline:2px solid var(--cherry);outline-offset:4px}
+.vela-admin table{background:white}
+.vela-admin th{background:#fff0f2}
+.admin-welcome{background:#f3dede;border-radius:16px;padding:32px;position:relative;overflow:hidden}
+.admin-welcome p{color:#775356}
+.admin-welcome h1{font-size:clamp(26px,3vw,36px);line-height:1.35}
+.admin-welcome-kicker{font-size:11px;letter-spacing:.17em;margin-bottom:10px;font-weight:600}
+.admin-stat{border-radius:14px;box-shadow:0 3px 16px #6a061004;transition:transform .15s,border-color .15s}
+.admin-stat:hover{transform:translateY(-2px)}
+.admin-stat p:last-child{font-family:var(--font-choice-onest),sans-serif;font-size:38px}
+.admin-quick-link{border-radius:14px;padding:24px;background:#fff;min-height:118px}
+.admin-quick-link:hover{background:#fff0f2}
+.admin-auth{align-items:center;justify-content:center;padding:32px 20px;background:linear-gradient(140deg,#fff9f8 30%,#f3dede)}
+.admin-auth-back{margin-bottom:24px;font-size:14px}
+.admin-auth-card{width:100%;max-width:440px;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 18px 60px #6a06100c}
+.admin-auth-brand{background:#f3dede;padding:32px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.admin-auth-brand p{font-size:10px;letter-spacing:.2em}
+@media(max-width:640px){.admin-header-row{padding:18px 16px;align-items:flex-start;gap:12px;flex-wrap:wrap}.admin-logo{width:135px}.admin-account{gap:10px;font-size:12px;justify-content:flex-end;flex:1}.admin-account>div{font-size:12px;flex-wrap:wrap;justify-content:flex-end;gap:4px}.admin-shop-link{padding:7px 10px}.admin-nav-wrap{padding:0 12px 12px}.vela-admin nav[aria-label="เมนูแอดมิน"] a{padding:10px 15px}.admin-main{padding-top:4px}.admin-welcome{padding:24px 20px}.admin-welcome>a{width:100%;text-align:center}.admin-quick-link{min-height:90px;padding:20px}}

@@ -1,0 +1,5 @@
+'use client';
+import {useState} from 'react';
+export default function StyleRequest(){const [rating,setRating]=useState(0),[request,setRequest]=useState(''),[ready,setReady]=useState(false);
+ return <form className="wix-request" onSubmit={e=>{e.preventDefault();setReady(true)}}><fieldset><legend>Star rating</legend><div className="wix-stars">{[1,2,3,4,5].map(n=><button type="button" key={n} aria-label={`${n} stars`} aria-pressed={rating===n} onClick={()=>{setRating(n);setReady(false)}}>{n<=rating?'★':'☆'}</button>)}</div></fieldset><label htmlFor="style-request">ใส่ชื่อชุดที่อยากให้มีในร้านเรา !!</label><input id="style-request" value={request} maxLength={300} required onChange={e=>{setRequest(e.target.value);setReady(false)}}/><button className="wix-button" type="submit">Submit</button>{ready&&<div role="status" className="wix-request-result"><p>ข้อความพร้อมแล้ว กดเปิด LINE แล้วส่งให้ร้านได้เลย</p><a className="wix-outline" href={`https://line.me/R/oaMessage/%40281srklq/?${encodeURIComponent(`อยากแนะนำชุดให้ร้าน Velabkk: ${request}${rating?` (ความชอบ ${rating}/5)`:''}`)}`} target="_blank" rel="noreferrer">ส่งคำแนะนำทาง LINE ↗</a></div>}</form>;
+}

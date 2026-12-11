@@ -1,0 +1,61 @@
+@import "tailwindcss";
+@import "./vela.css";
+@import "./wix-storefront.css";
+@import "./admin-theme.css";
+
+/* ธีม Vela Wardrobe ทั้งเว็บ (ไม่มีโหมดมืด — แบรนด์เป็นโทนครีม)
+   black/white ถูกปรับเป็นน้ำตาลหมึก/ครีมกระดาษ เพื่อให้ปุ่มและข้อความเดิมเข้าโทนโดยไม่ต้องแก้ทีละจุด */
+@theme inline {
+  --color-black: #2f2a26;
+  --color-white: #fcf8ef;
+  --color-cream: var(--cream);
+  --color-paper: var(--paper);
+  --color-chambray: var(--chambray);
+  --color-chambray-deep: var(--chambray-deep);
+  --color-sky: var(--sky);
+  --color-blush: var(--blush);
+  --color-pink: var(--pink);
+  --color-cherry: var(--cherry);
+  --color-cherry-deep: var(--cherry-deep);
+  --color-cocoa: var(--cocoa);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --font-sans: var(--font-vela-body), system-ui, sans-serif;
+  --font-mono: var(--font-vela-type), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--font-vela-body), system-ui, sans-serif;
+  }
+  /* เส้นขอบนุ่มแทนสีตัวอักษร */
+  *,
+  ::before,
+  ::after {
+    border-color: var(--line-strong);
+  }
+  input:not([type="checkbox"], [type="radio"], [type="file"]),
+  select,
+  textarea {
+    background-color: var(--paper);
+    border-color: var(--line-strong);
+  }
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--chambray-deep);
+    outline-offset: 2px;
+  }
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--cherry);
+  }
+}
