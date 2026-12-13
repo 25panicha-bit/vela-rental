@@ -3,6 +3,8 @@ import {useState} from 'react';
 import Link from 'next/link';
 import {usePathname} from 'next/navigation';
 import {hidesMobileTabs, mobileTabs, storefrontLinks} from '@/lib/website/navigation';
+import {pick, type Lang} from '@/lib/i18n/labels';
+import LanguageSwitch from './LanguageSwitch';
 
 const isActive = (pathname: string, href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
 
@@ -14,21 +16,29 @@ function TabIcon({name}: {name: (typeof mobileTabs)[number]['icon']}) {
   return <svg {...common}><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.6-4 3.1-6 7-6s6.4 2 7 6"/></svg>;
 }
 
-export default function StoreNavigation(){
+export default function StoreNavigation({lang = 'th'}: {lang?: Lang}){
  const [open,setOpen]=useState(false); const pathname=usePathname();
  const showTabs = !hidesMobileTabs(pathname);
+ const L = (pair: readonly [string, string]) => pick(lang, pair[0], pair[1]);
+ const menuLinks = [
+   ...storefrontLinks.map(([th,en,href])=>[pick(lang,th,en),href] as const),
+   [pick(lang,'การจองของฉัน','My bookings'),'/my-bookings'] as const,
+   [pick(lang,'สะสมดาว · My Vela','Rewards · My Vela'),'/my-vela'] as const,
+   [pick(lang,'ชุดที่เก็บไว้','Saved outfits'),'/bag'] as const,
+ ];
  return <>
-  <nav className="wix-desktop-nav" aria-label="เมนูหลัก">{storefrontLinks.map(([label,href])=><Link key={href} href={href} aria-current={isActive(pathname,href)?'page':undefined}>{label}</Link>)}</nav>
+  <nav className="wix-desktop-nav" aria-label={pick(lang,'เมนูหลัก','Main menu')}>{storefrontLinks.map(([th,en,href])=><Link key={href} href={href} aria-current={isActive(pathname,href)?'page':undefined}>{pick(lang,th,en)}</Link>)}</nav>
   <div className="wix-header-actions">
-   <Link href="/my-bookings" className="wix-account">การจองของฉัน</Link>
-   <Link href="/bag" className="wix-bag" aria-label="ชุดที่เก็บไว้"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 23.5s-9-5.2-9-11.4A4.9 4.9 0 0 1 14 9.4a4.9 4.9 0 0 1 9 2.7c0 6.2-9 11.4-9 11.4Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"/></svg></Link>
-   <button type="button" className="wix-menu-toggle" aria-label={open?'ปิดเมนู':'เปิดเมนู'} aria-expanded={open} aria-controls="mobile-store-menu" onClick={()=>setOpen(!open)}>{open?'✕':<><span/><span/><span/></>}</button>
+   <LanguageSwitch lang={lang}/>
+   <Link href="/my-bookings" className="wix-account">{pick(lang,'การจองของฉัน','My bookings')}</Link>
+   <Link href="/bag" className="wix-bag" aria-label={pick(lang,'ชุดที่เก็บไว้','Saved outfits')}><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 23.5s-9-5.2-9-11.4A4.9 4.9 0 0 1 14 9.4a4.9 4.9 0 0 1 9 2.7c0 6.2-9 11.4-9 11.4Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"/></svg></Link>
+   <button type="button" className="wix-menu-toggle" aria-label={open?pick(lang,'ปิดเมนู','Close menu'):pick(lang,'เปิดเมนู','Open menu')} aria-expanded={open} aria-controls="mobile-store-menu" onClick={()=>setOpen(!open)}>{open?'✕':<><span/><span/><span/></>}</button>
   </div>
-  {open&&<nav id="mobile-store-menu" className="wix-mobile-nav" aria-label="เมนู">
-   {[...storefrontLinks,['การจองของฉัน','/my-bookings'] as const,['สะสมดาว · My Vela','/my-vela'] as const,['ชุดที่เก็บไว้','/bag'] as const].map(([label,href])=><Link key={href} href={href} onClick={()=>setOpen(false)}>{label}<span>→</span></Link>)}
+  {open&&<nav id="mobile-store-menu" className="wix-mobile-nav" aria-label={pick(lang,'เมนู','Menu')}>
+   {menuLinks.map(([label,href])=><Link key={href} href={href} onClick={()=>setOpen(false)}>{label}<span>→</span></Link>)}
   </nav>}
-  {showTabs&&<nav className="vela-tabbar" aria-label="เมนูลัด">
-   {mobileTabs.map(t=><Link key={t.href} href={t.href} aria-current={isActive(pathname,t.href)?'page':undefined}><TabIcon name={t.icon}/><span>{t.label}</span></Link>)}
+  {showTabs&&<nav className="vela-tabbar" aria-label={pick(lang,'เมนูลัด','Quick menu')}>
+   {mobileTabs.map(t=><Link key={t.href} href={t.href} aria-current={isActive(pathname,t.href)?'page':undefined}><TabIcon name={t.icon}/><span>{L(t.label)}</span></Link>)}
   </nav>}
  </>;
 }

@@ -93,3 +93,18 @@
 /* หน้าแรก: ปุ่มเช็กวันว่างก่อน */
 .vela-look-cta{margin-top:36px}
 .vela-look-cta .vela-btn{display:inline-flex;width:auto;padding-left:2rem;padding-right:2rem}
+
+/* =====================================================================
+   VELA UX รอบ 3 — สลับภาษาไทย/English + ความอ่านง่ายของภาษาอังกฤษ
+   ===================================================================== */
+.vela-lang{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line-strong);border-radius:999px;padding:3px 4px 3px 10px;background:var(--paper)}
+.vela-lang svg{color:var(--muted);margin-right:4px}
+.vela-lang button{min-height:30px;min-width:38px;border-radius:999px;padding:4px 10px;font-size:13px;line-height:1;color:var(--muted);font-weight:500;transition:background .15s,color .15s}
+.vela-lang button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.vela-lang button:not([aria-pressed=true]):hover{color:var(--ink)}
+.vela-lang[data-pending]{opacity:.6}
+@media(max-width:600px){.vela-lang svg{display:none}.vela-lang{padding:2px 3px}.vela-lang button{min-width:34px;padding:4px 7px}}
+/* อังกฤษ: บรรทัดห่างขึ้น ตัวอักษรไม่แน่น จะได้อ่านลื่นเท่าภาษาไทย */
+.vela-pro:lang(en){line-height:1.65;letter-spacing:.005em;word-spacing:.02em}
+.vela-pro:lang(en) h1,.vela-pro:lang(en) h2,.vela-pro:lang(en) h3{line-height:1.25;letter-spacing:-.005em}
+.vela-pro:lang(en) .wix-desktop-nav a,.vela-pro:lang(en) .wix-footer a{letter-spacing:.01em}
