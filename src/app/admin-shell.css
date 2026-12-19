@@ -1,0 +1,37 @@
+/* หลังบ้านแบบแดชบอร์ด: แถบซ้ายคงที่ + พื้นที่ทำงานขาวเทา · มือถือใช้แถบล่าง */
+.ad-shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100dvh;background:#f6f4f1;color:#2a1a1d;font-family:ui-sans-serif,system-ui,"Noto Sans Thai","Sarabun",sans-serif;font-size:15px;line-height:1.5}
+.ad-shell *{box-sizing:border-box}
+.ad-side{position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:20px;padding:22px 16px;background:#fff;border-right:1px solid #e9e3de}
+.ad-brand{display:block;padding:4px 8px}
+.ad-brand img{height:auto;max-width:100%}
+.ad-sidenav{display:flex;flex-direction:column;gap:2px}
+.ad-group{margin:14px 8px 6px;font-size:12px;letter-spacing:.04em;color:#8b7a7d}
+.ad-sidenav a{display:block;padding:9px 12px;border-radius:10px;color:#3d2a2d;text-decoration:none;font-weight:500}
+.ad-sidenav a:hover{background:#f3eeea}
+.ad-sidenav a[aria-current=page]{background:#6a0610;color:#fff}
+.ad-side-foot{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding:12px 8px 0;border-top:1px solid #efe9e4;font-size:14px}
+.ad-side-link{color:#6a0610;text-decoration:none}
+.ad-body{min-width:0;display:flex;flex-direction:column}
+.ad-topbar{display:none}
+.ad-main{padding:28px 32px 48px;max-width:1180px;width:100%}
+.ad-btn-primary{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 16px;border-radius:10px;background:#6a0610;color:#fff;font-weight:600;text-decoration:none}
+.ad-btn-primary:hover{background:#50040c}
+.ad-tabbar{display:none}
+
+/* ตัวอักษรหัวข้อ/ปุ่มในพื้นที่ทำงาน ให้สม่ำเสมอ */
+.ad-main h1{font-size:26px;font-weight:650;letter-spacing:-.01em;margin:0 0 6px}
+.ad-main h2{font-size:18px;font-weight:600;margin:0 0 10px}
+.ad-main a{color:#6a0610}
+
+@media (max-width:900px){
+  .ad-shell{grid-template-columns:1fr}
+  .ad-side{display:none}
+  .ad-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:30;padding:10px 16px;background:#fff;border-bottom:1px solid #e9e3de}
+  .ad-topbar .ad-brand{padding:0}
+  .ad-topbar .ad-brand img{width:120px;height:auto}
+  .ad-topbar-actions .ad-btn-primary{min-height:38px;padding:7px 12px;font-size:14px}
+  .ad-main{padding:18px 16px 96px}
+  .ad-tabbar{position:fixed;inset:auto 0 0 0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid #e9e3de;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .ad-tabbar a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;color:#6b5a5d;text-decoration:none;font-size:13px;font-weight:500}
+  .ad-tabbar a[aria-current=page]{color:#6a0610;background:#f6e9ea;font-weight:650}
+}

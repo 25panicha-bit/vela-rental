@@ -2,29 +2,58 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { adminRoutes } from "@/lib/routes";
 
-// เมนูแอดมิน: เรียบ อ่านง่าย มือถือเลื่อนแนวนอนได้
-export default function AdminNav({ isAdmin = false }: { isAdmin?: boolean }) {
+// เมนูแอดมิน 2 แบบ: แถบซ้าย (จอคอม) และแถบล่าง (มือถือ) ใช้ชุดเมนูเดียวกัน
+const workItems = [
+  { href: "/admin", label: "วันนี้", short: "วันนี้" },
+  { href: "/admin/bookings", label: "การจอง", short: "จอง" },
+  { href: "/admin/calendar", label: "ปฏิทิน", short: "ปฏิทิน" },
+  { href: "/admin/inventory", label: "ชุดทั้งหมด", short: "ชุด" },
+];
+const adminItems = [
+  { href: "/admin/reports", label: "รายงาน", short: "รายงาน" },
+  { href: "/admin/website", label: "หน้าเว็บ", short: "เว็บ" },
+];
+
+export default function AdminNav({ isAdmin = false, variant = "side" }: { isAdmin?: boolean; variant?: "side" | "tab" }) {
   const pathname = usePathname();
-  return (
-    <nav aria-label="เมนูแอดมิน" className="-mx-1 flex items-center gap-1 overflow-x-auto whitespace-nowrap text-sm">
-      {[...adminRoutes, ...(isAdmin ? [{ href: "/admin/reports", label: "รายงาน" }, { href: "/admin/website", label: "หน้าเว็บ" }] : [])].map((r) => {
-        const active = r.href === "/admin" ? pathname === "/admin" : pathname.startsWith(r.href);
-        return (
-          <Link
-            key={r.href}
-            href={r.href}
-            aria-current={active ? "page" : undefined}
-            className={`rounded-full px-3 py-1.5 ${active ? "bg-paper font-medium text-ink" : "text-paper hover:bg-white/15"}`}
-          >
-            {r.label}
+  const isActive = (href: string) => (href === "/admin" ? pathname === "/admin" : pathname.startsWith(href));
+
+  if (variant === "tab") {
+    return (
+      <nav aria-label="เมนูหลังบ้าน" className="ad-tabbar">
+        {workItems.map((item) => (
+          <Link key={item.href} href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>
+            {item.short}
           </Link>
-        );
-      })}
-      <Link href="/admin/bookings/new" className="ml-auto shrink-0 rounded-full bg-cherry px-3 py-1.5 font-medium text-paper">
-        + สร้างการจอง
-      </Link>
+        ))}
+        {isAdmin && adminItems.map((item) => (
+          <Link key={item.href} href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>
+            {item.short}
+          </Link>
+        ))}
+      </nav>
+    );
+  }
+
+  return (
+    <nav aria-label="เมนูหลังบ้าน" className="ad-sidenav">
+      <p className="ad-group">งานประจำวัน</p>
+      {workItems.map((item) => (
+        <Link key={item.href} href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>
+          {item.label}
+        </Link>
+      ))}
+      {isAdmin && (
+        <>
+          <p className="ad-group">ระบบ</p>
+          {adminItems.map((item) => (
+            <Link key={item.href} href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>
+              {item.label}
+            </Link>
+          ))}
+        </>
+      )}
     </nav>
   );
 }

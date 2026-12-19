@@ -4,22 +4,48 @@ import Image from "next/image";
 import AdminNav from "@/components/admin/AdminNav";
 import StaffMenu from "@/components/admin/StaffMenu";
 import { getStaffSession } from "@/lib/auth/staff";
+import "@/app/admin-shell.css";
 
+// โครงหลังบ้านใหม่: แถบซ้ายบนจอคอม / แถบล่างบนมือถือ · พื้นที่ทำงานอยู่ตรงกลาง
 export default function AdminLayout({ children }: LayoutProps<"/admin">) {
-  return <div className="vela-admin">
-    <div className="admin-brand-bar">VELABKK · STORE MANAGEMENT</div>
-    <header className="admin-header">
-      <div className="admin-header-row">
-        <Link href="/admin" aria-label="Vela หลังบ้าน"><Image src="/wix/logo.png" alt="Vela Wardrobe" width={170} height={50} className="admin-logo" priority /></Link>
-        <div className="admin-account"><Link href="/" className="admin-shop-link">ดูหน้าร้าน ↗</Link><Suspense fallback={null}><StaffMenu /></Suspense></div>
+  return (
+    <div className="ad-shell vela-admin">
+      <Suspense fallback={null}>
+        <StaffNavigation />
+      </Suspense>
+      <div className="ad-body">
+        <header className="ad-topbar">
+          <Link href="/admin" aria-label="หน้าหลังบ้าน" className="ad-brand">
+            <Image src="/wix/logo.png" alt="Vela Wardrobe" width={150} height={44} priority />
+          </Link>
+          <div className="ad-topbar-actions">
+            <Link href="/admin/bookings/new" className="ad-btn-primary">+ สร้างการจอง</Link>
+          </div>
+        </header>
+        <main className="ad-main">{children}</main>
       </div>
-      <div className="admin-nav-wrap"><Suspense fallback={<div className="h-12" />}><StaffNavigation /></Suspense></div>
-    </header>
-    <main className="admin-main">{children}</main>
-    <footer className="admin-footer">VELABKK ♡ · พื้นที่จัดการร้านสำหรับบัญชีที่ได้รับสิทธิ์</footer>
-  </div>;
+    </div>
+  );
 }
+
 async function StaffNavigation() {
   const session = await getStaffSession();
-  return <AdminNav isAdmin={session.status === "staff" && session.staff.role === "admin"} />;
+  const isAdmin = session.status === "staff" && session.staff.role === "admin";
+  return (
+    <>
+      <aside className="ad-side">
+        <Link href="/admin" aria-label="หน้าหลังบ้าน" className="ad-brand">
+          <Image src="/wix/logo.png" alt="Vela Wardrobe" width={160} height={47} priority />
+        </Link>
+        <AdminNav isAdmin={isAdmin} variant="side" />
+        <div className="ad-side-foot">
+          <Suspense fallback={null}>
+            <StaffMenu />
+          </Suspense>
+          <Link href="/" className="ad-side-link">ดูหน้าร้าน ↗</Link>
+        </div>
+      </aside>
+      <AdminNav isAdmin={isAdmin} variant="tab" />
+    </>
+  );
 }
