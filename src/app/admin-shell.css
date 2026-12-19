@@ -130,3 +130,10 @@
 .ad-more-list{position:absolute;right:0;bottom:calc(100% + 8px);min-width:200px;display:flex;flex-direction:column;gap:2px;padding:8px;background:#fff;border:1px solid #d9e6e2;border-radius:14px;box-shadow:0 12px 32px rgba(20,60,60,.14)}
 .ad-more-list a{padding:11px 12px;border-radius:10px;color:#17383e;text-decoration:none;font-weight:500}
 .ad-more-list a[aria-current=page]{background:#dff1ec;color:#2c6b70;font-weight:650}
+
+/* ลุคใหม่ (ตามต้นแบบ): พื้นหลังไล่สี + การ์ดกระจกฝ้า — เฉพาะหลังบ้าน */
+.ad-shell{background:radial-gradient(circle at 88% 6%,rgba(255,170,140,.38),transparent 38%),radial-gradient(circle at 6% 0%,rgba(255,255,255,.9),transparent 44%),radial-gradient(circle at 60% 100%,rgba(120,200,185,.45),transparent 50%),linear-gradient(165deg,#cfe9e1 0%,#9fd2c7 48%,#e7f3ee 100%);background-attachment:fixed;min-height:100dvh}
+.ad-side,.ad-tabbar,.ad-topbar{background:rgba(255,255,255,.72)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.ad-panel,.ad-stat,.ad-filter{background:rgba(255,255,255,.8)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 30px rgba(30,80,85,.08);border-color:rgba(255,255,255,.7)!important}
+.ad-stat{border-radius:18px}
+.ad-panel{border-radius:18px}
