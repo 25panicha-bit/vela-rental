@@ -101,6 +101,45 @@ async function Inventory({ searchParams }: Pick<PageProps<"/admin/inventory">, "
         <p className="mt-6 rounded border border-dashed px-4 py-8 text-center text-sm opacity-70">
           {q || status ? "ไม่พบชุดที่ตรงกับการค้นหา" : "ยังไม่มีชุดในระบบ"}
         </p>
+      ) : catParam ? (
+        <ul className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4">
+          {products.map((p) => {
+            const tile = (
+              <>
+                <span className="ad-tile-photo">
+                  {p.main_image_url ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={p.main_image_url} alt="" loading="lazy" />
+                  ) : (
+                    <span className="ad-tile-empty">ยังไม่มีรูป</span>
+                  )}
+                </span>
+                <span className="ad-tile-body">
+                  <span className="ad-tile-code">{p.product_code}</span>
+                  <b className="ad-tile-name">{p.product_name}</b>
+                  <span className="ad-tile-meta">
+                    {p.brand ?? "—"} · {p.size ? `ไซซ์ ${p.size}` : "ไม่ระบุไซซ์"}
+                  </span>
+                  <span className="ad-tile-foot">
+                    <span className="ad-tile-price">฿{baht.format(p.rental_1_day)}/วัน</span>
+                    <span className="ad-tile-status">{statusLabel(p.status)}</span>
+                  </span>
+                </span>
+              </>
+            );
+            return (
+              <li key={p.id}>
+                {isAdmin ? (
+                  <Link href={`/admin/inventory/${p.id}`} className="ad-tile">
+                    {tile}
+                  </Link>
+                ) : (
+                  <div className="ad-tile">{tile}</div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
       ) : (
         <ul className="mt-2 divide-y border-y">
           {products.map((p) => {
