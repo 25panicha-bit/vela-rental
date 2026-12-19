@@ -81,6 +81,11 @@ async function Dashboard() {
   const overdue = live.filter((b) => b.status === "active" && b.booking_items.some((i) => i.rental_end < today));
   const attention = overdue.length + refundOwed.length;
 
+  // กราฟยอดจองรายวัน: นับจำนวนการจองที่มีชุดเริ่มเช่าในแต่ละวัน (ย้อนหลัง 6 วัน ถึงล่วงหน้า 7 วัน)
+  const days = Array.from({ length: 14 }, (_, i) => addDays(today, i - 6));
+  const dayCounts = days.map((day) => live.filter((b) => b.booking_items.some((i) => i.rental_start === day)).length);
+  const maxCount = Math.max(1, ...dayCounts);
+
   const dateLabel = new Intl.DateTimeFormat("th-TH", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Bangkok" }).format(new Date());
 
   return (
@@ -88,7 +93,6 @@ async function Dashboard() {
       <PageHeader
         title="วันนี้"
         subtitle={`สวัสดี ${staff.displayName} · ${dateLabel}`}
-        actions={<Link href="/admin/bookings/new" className="ad-btn-primary">+ สร้างการจอง</Link>}
       />
 
       <div className="ad-stats">
@@ -97,6 +101,20 @@ async function Dashboard() {
         <StatCard label="รับคืนวันนี้" value={endsToday.length} href="#รับคืนวันนี้" />
         <StatCard label="ต้องจัดการ" value={attention} href="#ต้องจัดการ" tone={attention ? "alert" : "ok"} hint="เกินกำหนด / ต้องคืนเงิน" />
       </div>
+
+      <section className="ad-panel ad-chart">
+        <header className="ad-panel-head"><h2>ยอดจองรายวัน 14 วัน</h2><span className="ad-muted">ช่วงรอบวันนี้ (แท่งเข้มคือวันนี้)</span></header>
+        <div className="ad-bars">
+          {days.map((day, i) => (
+            <div key={day} className="ad-bar-col">
+              <div className={`ad-bar ${day === today ? "ad-bar-today" : ""}`} style={{ height: `${(dayCounts[i] / maxCount) * 100}%` }} title={`${dayCounts[i]} การจอง`}>
+                {dayCounts[i] > 0 && <span>{dayCounts[i]}</span>}
+              </div>
+              <span className="ad-bar-label">{Number(day.slice(8))}</span>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <div className="ad-grid-2">
         <Panel id="ส่งวันนี้" title="ส่งชุดวันนี้" count={startsToday.length} empty={startsToday.length === 0} emptyText="วันนี้ไม่มีชุดที่ต้องส่งออก">
@@ -127,6 +145,8 @@ async function Dashboard() {
           {startsTomorrow.map((b) => <TaskRow key={b.id} b={b} />)}
         </Panel>
       </div>
+
+      <Link href="/admin/bookings/new" className="ad-fab">+ เพิ่มการจอง</Link>
 
       <div className="ad-quick-grid">
         <Quick href="/admin/bookings" title="การจองทั้งหมด" note="ค้นหา รับชำระ ยกเลิก คืนเงิน" />

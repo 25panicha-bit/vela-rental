@@ -137,3 +137,19 @@
 .ad-panel,.ad-stat,.ad-filter{background:rgba(255,255,255,.8)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 30px rgba(30,80,85,.08);border-color:rgba(255,255,255,.7)!important}
 .ad-stat{border-radius:18px}
 .ad-panel{border-radius:18px}
+
+/* กราฟยอดจองรายวัน */
+.ad-chart{margin-bottom:14px}
+.ad-bars{display:flex;align-items:flex-end;gap:8px;height:190px;padding-top:8px}
+.ad-bar-col{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;min-width:0}
+.ad-bar{position:relative;width:100%;margin-top:auto;min-height:6px;border-radius:10px 10px 4px 4px;background:#d5efe7}
+.ad-bar-today{background:#2c6b70}
+.ad-bar span{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:12px;color:#17383e;font-weight:600}
+.ad-bar-label{margin-top:6px;font-size:11px;color:#6b8a8c}
+/* ปุ่มลอยเพิ่มการจอง (เฉพาะหน้าวันนี้) */
+.ad-fab{position:fixed;right:24px;bottom:24px;z-index:20;display:inline-flex;align-items:center;padding:13px 20px;border-radius:999px;background:#17383e;color:#fff!important;font-weight:600;text-decoration:none;box-shadow:0 10px 30px rgba(20,60,60,.25)}
+@media (max-width:900px){.ad-fab{bottom:96px;right:16px}}
+/* แถบล่างแบบไอคอน */
+.ad-tabbar a,.ad-more summary{flex-direction:column;gap:2px}
+.ad-tabbar a svg,.ad-more summary svg{flex:none}
+.ad-tabbar a span,.ad-more summary span{font-size:12px}
