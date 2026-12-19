@@ -728,6 +728,51 @@ export type Database = {
           },
         ]
       }
+      content_posts: {
+        Row: {
+          id: string
+          post_date: string
+          pillar: string
+          format: string
+          product_code: string
+          idea: string
+          hook: string
+          goal: string
+          post_status: string
+          performance_note: string
+          created_by: string | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          post_date: string
+          pillar: string
+          format: string
+          product_code?: string
+          idea: string
+          hook?: string
+          goal: string
+          post_status?: string
+          performance_note?: string
+          created_by?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          post_date?: string
+          pillar?: string
+          format?: string
+          product_code?: string
+          idea?: string
+          hook?: string
+          goal?: string
+          post_status?: string
+          performance_note?: string
+          created_by?: string | null
+          created_at?: string
+        }
+        Relationships: []
+      }
       customers: {
         Row: {
           created_at: string

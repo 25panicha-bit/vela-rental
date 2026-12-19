@@ -46,7 +46,7 @@ export function Chip({ entry }: { entry: CalendarEntry }) {
   ]
     .filter(Boolean)
     .join(" · ");
-  const className = `block truncate rounded border px-1.5 py-0.5 text-xs ${chipClass(entry)} ${
+  const className = `ad-cal-chip block truncate rounded-full border-0 px-2 py-0.5 text-[11px] font-medium ${chipClass(entry)} ${
     entry.overdue ? "ring-2 ring-red-500" : ""
   }`;
   if (entry.bookingId) {
@@ -103,9 +103,9 @@ export function MonthView({ days, entriesByDay, today, currentMonth, weekHref, p
   return (
     <>
       <div className="hidden md:block">
-        <div className="grid grid-cols-7 border-l border-t text-xs">
+        <div className="ad-cal-grid grid grid-cols-7 text-xs">
           {THAI_WEEKDAYS.map((w) => (
-            <div key={w} className="border-b border-r bg-black/[0.03] px-2 py-1 text-center font-medium">
+            <div key={w} className="ad-cal-wd px-2 py-2 text-center font-medium">
               {w}
             </div>
           ))}
@@ -113,14 +113,14 @@ export function MonthView({ days, entriesByDay, today, currentMonth, weekHref, p
             const entries = entriesByDay.get(d) ?? [];
             const outside = currentMonth && !d.startsWith(currentMonth);
             return (
-              <div key={d} className={`min-h-28 border-b border-r p-1 ${outside ? "bg-black/[0.02] opacity-50" : ""}`}>
+              <div key={d} className={`ad-cal-cell min-h-28 p-2 ${outside ? "ad-cal-out" : ""}`}>
                 <Link
                   href={pickHref(d)}
                   scroll={false}
                   title="หาชุดว่างเริ่มวันนี้"
-                  className={`mb-1 block rounded text-right text-xs hover:bg-black/5 ${d === today ? "font-bold text-blue-700" : ""}`}
+                  className={`mb-1 flex h-7 w-7 items-center justify-center rounded-full text-xs hover:bg-black/5 ${d === today ? "ad-cal-today font-bold" : ""}`}
                 >
-                  {d === today ? `วันนี้ ${Number(d.slice(8))}` : Number(d.slice(8))}
+                  {Number(d.slice(8))}
                 </Link>
                 <div className="flex flex-col gap-0.5">
                   {entries.slice(0, MAX_IN_MONTH_CELL).map((e) => (

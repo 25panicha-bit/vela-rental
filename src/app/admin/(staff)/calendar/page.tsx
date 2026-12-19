@@ -3,6 +3,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Legend, MonthView, WeekView } from "@/components/admin/CalendarViews";
 import AdminAvailabilityDialog from "@/components/admin/AdminAvailabilityDialog";
+import CalendarTimeline from "@/components/admin/CalendarTimeline";
 import { PageHeader } from "@/components/admin/ui";
 import { BOOKING_WINDOW_DAYS, getTransitByMethod } from "@/lib/availability/service";
 import { buildCalendarEntries } from "@/lib/calendar/entries";
@@ -80,8 +81,29 @@ async function Calendar({ searchParams }: Pick<PageProps<"/admin/calendar">, "se
   const step = (n: number) => (params.view === "month" ? addMonths(params.date, n) : addDays(params.date, 7 * n));
   const title = params.view === "month" ? thaiMonthYear(params.date) : `${thaiShortDate(from)} – ${thaiShortDate(to)}`;
 
+  // ไทม์ไลน์ 14 วัน (เริ่มจากวันนี้ −2) ดึงแยกต่างหากเพื่อให้เห็นช่วงนี้เสมอ
+  const tlStart = addDays(today, -2);
+  const timelineData = await getCalendarEntries({ from: tlStart, to: addDays(tlStart, 13) });
+
+  const statusChips = [{ value: undefined, label: "ทั้งหมด" }, ...BOOKING_STATUSES.filter((s) => s.value !== "cancelled")];
+
   return (
     <>
+      {/* ชิปกรองตามสถานะ (กดได้ทันที) */}
+      <div className="ad-chips">
+        {statusChips.map((c) => (
+          <Link
+            key={c.label}
+            href={href(params, { status: c.value as BookingStatus | undefined })}
+            className={`ad-chip ${params.status === c.value || (!params.status && !c.value) ? "ad-chip-on" : ""}`}
+          >
+            {c.label}
+          </Link>
+        ))}
+      </div>
+
+      <CalendarTimeline items={timelineData.items} start={tlStart} today={today} />
+
       {/* แถบนำทาง: เลื่อนเดือน/สัปดาห์ และสลับมุมมอง */}
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">

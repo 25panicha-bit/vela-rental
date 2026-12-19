@@ -156,3 +156,51 @@
 
 /* กล่องกระจกฝ้าครอบเนื้อหาที่ยังใช้ Tailwind (ปฏิทิน คลังชุด) */
 .ad-glass{background:rgba(255,255,255,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.7);border-radius:18px;padding:18px;box-shadow:0 8px 30px rgba(30,80,85,.08)}
+
+/* ชิปกรอง */
+.ad-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.ad-chip{padding:7px 14px;border-radius:999px;border:1px solid rgba(35,85,90,.15);background:rgba(255,255,255,.8);color:#17383e;text-decoration:none;font-size:14px}
+.ad-chip-on{background:#17383e;color:#fff!important;border-color:#17383e}
+/* ไทม์ไลน์ 14 วัน */
+.ad-timeline{background:rgba(255,255,255,.8);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.7);border-radius:18px;padding:16px 18px;margin-bottom:14px;box-shadow:0 8px 30px rgba(30,80,85,.08);overflow-x:auto}
+.ad-timeline-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
+.ad-timeline-head h2{margin:0}
+.ad-tl-grid{display:grid;gap:6px 6px;min-width:900px;align-items:center}
+.ad-tl-day{display:flex;flex-direction:column;align-items:center;font-size:12px;color:#6b8a8c}
+.ad-tl-day b{font-size:15px;color:#17383e}
+.ad-tl-today b{background:#17383e;color:#fff;border-radius:99px;padding:0 7px}
+.ad-tl-name{min-width:0;overflow:hidden}
+.ad-tl-name b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ad-tl-name span{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.ad-tl-track{position:relative;height:34px;border-radius:10px;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/14 - 1px),rgba(35,85,90,.1) calc(100%/14 - 1px) calc(100%/14))}
+.ad-tl-bar{position:absolute;top:4px;bottom:4px;background:#2c6b70;color:#fff;border-radius:8px;font-size:12px;padding:0 8px;line-height:26px;white-space:nowrap;overflow:hidden}
+.ad-tl-pending_payment{background:#d89a2b}
+.ad-tl-confirmed{background:#3d6d9a}
+.ad-tl-completed{background:#9bb3b3}
+
+/* ฟอร์มเพิ่มข้อมูล (Content Planner) */
+.ad-form{margin-bottom:14px}
+.ad-form h2{margin-bottom:12px}
+.ad-form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.ad-form-grid label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#6b8a8c}
+.ad-form-grid input,.ad-form-grid select{border:1px solid rgba(35,85,90,.18);border-radius:10px;padding:9px 11px;font:inherit;color:#17383e;background:#fff}
+.ad-span-2{grid-column:span 2}
+@media (max-width:900px){.ad-form-grid{grid-template-columns:1fr 1fr}.ad-span-2{grid-column:span 2}}
+/* หน้าที่ยังใช้ Tailwind และขึ้นต้นด้วย section ให้อยู่ในกล่องกระจกฝ้า */
+.ad-main > section{background:rgba(255,255,255,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.7);border-radius:18px;padding:18px;box-shadow:0 8px 30px rgba(30,80,85,.08)}
+.ad-notice{margin:0 0 14px;padding:12px 16px;border-radius:12px;background:#fbefd6;color:#7a4f0c;font-size:14px}
+
+/* ปฏิทินเดือน: โทนอ่อน ไม่มีเส้นตารางหนัก วันนี้เป็นวงกลมเข้ม (ตามแบบอ้างอิง) */
+.ad-cal-grid{gap:6px}
+.ad-cal-wd{color:#6b8a8c;font-weight:600;letter-spacing:.02em;background:transparent!important;border:0!important}
+.ad-cal-cell{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8)!important;border-radius:14px;min-height:118px}
+.ad-cal-out{opacity:.45;background:rgba(255,255,255,.3)!important}
+.ad-cal-today{background:#17383e;color:#fff!important}
+.ad-cal-today:hover{background:#17383e!important}
+.ad-cal-chip{box-shadow:0 1px 2px rgba(20,60,60,.08)}
+.ad-cal-chip.bg-amber-100{background:#fbefd6!important;color:#7a4f0c!important}
+.ad-cal-chip.bg-indigo-100{background:#e3ebfb!important;color:#2d3f7a!important}
+.ad-cal-chip.bg-blue-100{background:#dce9f5!important;color:#2b557d!important}
+.ad-cal-chip.bg-gray-100{background:#eef1f0!important;color:#5b6b6c!important}
+.ad-cal-chip.bg-sky-50{background:#e6f3f8!important;color:#24617a!important}
+.ad-cal-chip.bg-purple-100{background:#ece4f8!important;color:#5a3d8a!important}

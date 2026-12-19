@@ -11,6 +11,8 @@ const workItems = [
   { href: "/admin/inventory", label: "ชุดทั้งหมด", short: "ชุด" },
   { href: "/admin/customers", label: "ลูกค้า", short: "ลูกค้า" },
   { href: "/admin/finance", label: "การเงิน", short: "การเงิน" },
+  { href: "/admin/marketing", label: "Marketing", short: "Marketing" },
+  { href: "/admin/content", label: "Content Planner", short: "คอนเทนต์" },
 ];
 const primaryTabs = workItems.slice(0, 4);
 
@@ -26,12 +28,16 @@ const TAB_ICON: Record<string, React.ReactNode> = {
   "/admin/customers": SV('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'),
   "/admin/finance": SV('<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>'),
   "/admin/reports": SV('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
+  "/admin/marketing": SV('<path d="M3 10v4h4l8 4V6L7 10z"/><path d="M19 9a3 3 0 0 1 0 6"/>'),
+  "/admin/content": SV('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'),
+  "/admin/settings": SV('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>'),
   "/admin/website": SV('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>'),
 };
 const moreItems = workItems.slice(4);
 const adminItems = [
   { href: "/admin/reports", label: "รายงาน", short: "รายงาน" },
   { href: "/admin/website", label: "หน้าเว็บ", short: "เว็บ" },
+  { href: "/admin/settings", label: "ตั้งค่า", short: "ตั้งค่า" },
 ];
 
 export default function AdminNav({ isAdmin = false, variant = "side" }: { isAdmin?: boolean; variant?: "side" | "tab" }) {
