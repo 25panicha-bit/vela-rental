@@ -3,7 +3,7 @@ import Link from "next/link";
 import ProductImage from "@/components/admin/ProductImage";
 import { PageHeader } from "@/components/admin/ui";
 import { getStaffSession } from "@/lib/auth/staff";
-import { listInventory } from "@/lib/inventory/queries";
+import { listCategoryCodes, listInventory } from "@/lib/inventory/queries";
 import { PRODUCT_STATUSES, statusLabel, type ProductStatus } from "@/lib/inventory/product-form";
 
 const baht = new Intl.NumberFormat("th-TH", { maximumFractionDigits: 2 });
@@ -26,10 +26,20 @@ async function Inventory({ searchParams }: Pick<PageProps<"/admin/inventory">, "
   const q = typeof params.q === "string" ? params.q : "";
   const statusParam = typeof params.status === "string" ? params.status : "";
   const status = PRODUCT_STATUSES.some((s) => s.value === statusParam) ? (statusParam as ProductStatus) : undefined;
+  const catParam = typeof params.cat === "string" ? params.cat : "";
 
   // listInventory ตรวจสิทธิ์พนักงานเอง (ไม่ใช่พนักงาน → ไปหน้าเข้าสู่ระบบ)
-  const [products, session] = await Promise.all([listInventory({ q, status }), getStaffSession()]);
+  const [allProducts, categories, session] = await Promise.all([
+    listInventory({ q, status }),
+    listCategoryCodes(),
+    getStaffSession(),
+  ]);
   const isAdmin = session.status === "staff" && session.staff.role === "admin";
+
+  // โหมดโฟลเดอร์: แสดงเมื่อไม่ได้ค้นหา/กรอง และยังไม่ได้เปิดโฟลเดอร์ใดอยู่
+  const folderMode = !q && !status && !catParam;
+  const products = catParam ? allProducts.filter((p) => p.category === catParam) : allProducts;
+  const activeCat = categories.find((c) => c.code === catParam);
 
   return (
     <>
@@ -72,6 +82,19 @@ async function Inventory({ searchParams }: Pick<PageProps<"/admin/inventory">, "
         )}
       </div>
 
+      {folderMode ? (
+        <FolderGrid products={allProducts} categories={categories} />
+      ) : (
+        <>
+          {catParam && (
+            <div className="mt-4 flex items-center justify-between gap-2">
+              <Link href="/admin/inventory" className="ad-folder-back">
+                ← กลับไปโฟลเดอร์
+              </Link>
+              <span className="text-sm font-medium">{activeCat?.name_th ?? catParam}</span>
+            </div>
+          )}
+
       <p className="mt-4 text-sm opacity-70">ทั้งหมด {products.length} ชุด</p>
 
       {products.length === 0 ? (
@@ -112,6 +135,62 @@ async function Inventory({ searchParams }: Pick<PageProps<"/admin/inventory">, "
         </ul>
       )}
       <p className="mt-2 text-xs opacity-60">ราคา: 1 วัน / 3 วัน / 5 วัน</p>
+        </>
+      )}
     </>
+  );
+}
+
+type FolderProduct = { category: string; main_image_url: string | null };
+
+// หน้าโฟลเดอร์: หนึ่งหมวดสินค้า = หนึ่งโฟลเดอร์ ซ้อนรูปชุดด้านหลัง กดเพื่อเปิดดูชุดในหมวดนั้น
+function FolderGrid({
+  products,
+  categories,
+}: {
+  products: FolderProduct[];
+  categories: { code: string; name_th: string }[];
+}) {
+  const folders = categories
+    .map((c) => {
+      const items = products.filter((p) => p.category === c.code);
+      return {
+        code: c.code,
+        name: c.name_th,
+        count: items.length,
+        covers: items.map((p) => p.main_image_url).filter((u): u is string => !!u).slice(0, 3),
+      };
+    })
+    .filter((f) => f.count > 0);
+
+  if (folders.length === 0) {
+    return (
+      <p className="mt-6 rounded border border-dashed px-4 py-8 text-center text-sm opacity-70">ยังไม่มีชุดในระบบ</p>
+    );
+  }
+
+  return (
+    <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 xl:grid-cols-4">
+      {folders.map((f) => (
+        <li key={f.code}>
+          <Link href={`/admin/inventory?cat=${encodeURIComponent(f.code)}`} className="ad-folder group">
+            <span className="ad-folder-stack" aria-hidden="true">
+              {f.covers.map((url, i) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img key={url} src={url} alt="" loading="lazy" className={`ad-folder-photo ad-folder-photo-${i}`} />
+              ))}
+              <span className="ad-folder-back-panel" />
+              <span className="ad-folder-front">
+                <span className="ad-folder-sticker">{f.code}</span>
+              </span>
+            </span>
+            <span className="ad-folder-label">
+              <b>{f.name}</b>
+              <small>{f.count} ชุด</small>
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }
