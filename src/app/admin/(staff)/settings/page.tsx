@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { requireStaff } from "@/lib/auth/staff";
@@ -7,7 +8,7 @@ import { PageHeader, Panel } from "@/components/admin/ui";
 // ตั้งค่า: รายชื่อทีมงานและสิทธิ์ (อ่านอย่างเดียว การแก้ไขสิทธิ์ทำที่ฐานข้อมูลโดยแอดมิน)
 const ROLE: Record<string, string> = { admin: "แอดมิน", staff: "พนักงาน" };
 
-export default async function SettingsPage() {
+async function SettingsContent() {
   await connection();
   const staff = await requireStaff();
   if (staff.role !== "admin") redirect("/admin");
@@ -36,5 +37,13 @@ export default async function SettingsPage() {
         ))}
       </Panel>
     </>
+  );
+}
+
+export default function SettingsPage() {
+  return (
+    <Suspense fallback={<p className="ad-muted">กำลังโหลด…</p>}>
+      <SettingsContent  />
+    </Suspense>
   );
 }

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { connection } from "next/server";
 import { requireStaff } from "@/lib/auth/staff";
 import { bangkokToday, thaiShortDate } from "@/lib/calendar/dates";
@@ -12,7 +13,7 @@ const FORMATS = ["Reel", "Carousel", "Story", "Photo", "Try-on", "GRWM"];
 const GOALS = ["Reach", "Engagement", "Save", "DM", "Booking", "Trust", "Brand Awareness"];
 const STATUSES: Record<string, string> = { idea: "ไอเดีย", shoot: "ถ่ายแล้ว", editing: "กำลังตัด", ready: "พร้อมโพสต์", posted: "โพสต์แล้ว" };
 
-export default async function ContentPlannerPage({ searchParams }: PageProps<"/admin/content">) {
+async function ContentPlannerContent({ searchParams }: PageProps<"/admin/content">) {
   await connection();
   await requireStaff();
   const sp = await searchParams;
@@ -56,5 +57,13 @@ export default async function ContentPlannerPage({ searchParams }: PageProps<"/a
         ))}
       </Panel>
     </>
+  );
+}
+
+export default function ContentPlannerPage(props: PageProps<"/admin/content">) {
+  return (
+    <Suspense fallback={<p className="ad-muted">กำลังโหลด…</p>}>
+      <ContentPlannerContent {...props} />
+    </Suspense>
   );
 }

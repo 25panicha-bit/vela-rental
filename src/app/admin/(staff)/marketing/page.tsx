@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { connection } from "next/server";
 import Link from "next/link";
 import { requireStaff } from "@/lib/auth/staff";
@@ -7,7 +8,7 @@ import { PageHeader, Panel, StatCard } from "@/components/admin/ui";
 import Notice from "@/components/admin/Notice";
 
 // Marketing: สรุปแผนคอนเทนต์ 14 วันข้างหน้าตามเป้าหมาย (ยอดวิว/การเข้าชมจาก IG ยังไม่ได้เชื่อมต่อ)
-export default async function MarketingPage() {
+async function MarketingContent() {
   await connection();
   await requireStaff();
   const today = bangkokToday();
@@ -47,5 +48,13 @@ export default async function MarketingPage() {
         ))}
       </Panel>
     </>
+  );
+}
+
+export default function MarketingPage() {
+  return (
+    <Suspense fallback={<p className="ad-muted">กำลังโหลด…</p>}>
+      <MarketingContent  />
+    </Suspense>
   );
 }
