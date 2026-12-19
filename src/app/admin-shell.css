@@ -153,3 +153,6 @@
 .ad-tabbar a,.ad-more summary{flex-direction:column;gap:2px}
 .ad-tabbar a svg,.ad-more summary svg{flex:none}
 .ad-tabbar a span,.ad-more summary span{font-size:12px}
+
+/* กล่องกระจกฝ้าครอบเนื้อหาที่ยังใช้ Tailwind (ปฏิทิน คลังชุด) */
+.ad-glass{background:rgba(255,255,255,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.7);border-radius:18px;padding:18px;box-shadow:0 8px 30px rgba(30,80,85,.08)}

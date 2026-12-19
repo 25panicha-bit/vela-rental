@@ -3,6 +3,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Legend, MonthView, WeekView } from "@/components/admin/CalendarViews";
 import AdminAvailabilityDialog from "@/components/admin/AdminAvailabilityDialog";
+import { PageHeader } from "@/components/admin/ui";
 import { BOOKING_WINDOW_DAYS, getTransitByMethod } from "@/lib/availability/service";
 import { buildCalendarEntries } from "@/lib/calendar/entries";
 import {
@@ -25,12 +26,14 @@ import {
 
 export default function CalendarPage({ searchParams }: PageProps<"/admin/calendar">) {
   return (
-    <section className="mx-auto w-full max-w-6xl px-4 py-6">
-      <h1 className="text-2xl font-semibold">ปฏิทินการเช่า</h1>
-      <Suspense fallback={<p className="mt-6 text-sm opacity-70">กำลังโหลด…</p>}>
-        <Calendar searchParams={searchParams} />
-      </Suspense>
-    </section>
+    <>
+      <PageHeader title="ปฏิทินการเช่า" subtitle="ดูว่าชุดไหนว่าง และงานส่ง/รับคืนของแต่ละวัน" />
+      <div className="ad-glass">
+        <Suspense fallback={<p className="mt-6 text-sm opacity-70">กำลังโหลด…</p>}>
+          <Calendar searchParams={searchParams} />
+        </Suspense>
+      </div>
+    </>
   );
 }
 

@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import ProductImage from "@/components/admin/ProductImage";
+import { PageHeader } from "@/components/admin/ui";
 import { getStaffSession } from "@/lib/auth/staff";
 import { listInventory } from "@/lib/inventory/queries";
 import { PRODUCT_STATUSES, statusLabel, type ProductStatus } from "@/lib/inventory/product-form";
@@ -9,12 +10,14 @@ const baht = new Intl.NumberFormat("th-TH", { maximumFractionDigits: 2 });
 
 export default function InventoryPage({ searchParams }: PageProps<"/admin/inventory">) {
   return (
-    <section className="mx-auto w-full max-w-5xl px-4 py-6">
-      <h1 className="text-2xl font-semibold">คลังชุด</h1>
-      <Suspense fallback={<p className="mt-6 text-sm opacity-70">กำลังโหลด…</p>}>
-        <Inventory searchParams={searchParams} />
-      </Suspense>
-    </section>
+    <>
+      <PageHeader title="ชุดทั้งหมด" subtitle="สถานะ ราคาเช่า และรูปของแต่ละชุด" />
+      <div className="ad-glass">
+        <Suspense fallback={<p className="mt-6 text-sm opacity-70">กำลังโหลด…</p>}>
+          <Inventory searchParams={searchParams} />
+        </Suspense>
+      </div>
+    </>
   );
 }
 
