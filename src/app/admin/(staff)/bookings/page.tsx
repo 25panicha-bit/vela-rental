@@ -7,6 +7,7 @@ import { thaiShortDate } from "@/lib/calendar/dates";
 import { listAdminDeliveryRequests } from "@/lib/bookings/delivery-requests";
 import { DELIVERY_QUOTE_NOTIFICATION, renderNotification } from "@/lib/line/messages";
 import { quoteDeliveryRequestAction } from "./actions";
+import { PageHeader, Panel, StatusPill } from "@/components/admin/ui";
 
 const SHIPPING_FEEDBACK: Record<string, string> = {
   sent: "บันทึกค่าส่งและส่งแจ้งทาง LINE แล้วค่ะ",
@@ -26,14 +27,13 @@ const PAYMENT: Record<string, string> = {
 
 export default function BookingsPage({ searchParams }: PageProps<"/admin/bookings">) {
   return (
-    <section className="mx-auto w-full max-w-5xl px-4 py-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold">การจอง</h1>
-        <Link href="/admin/bookings/new" className="rounded bg-black px-4 py-2 text-sm text-white">
-          + สร้างการจอง
-        </Link>
-      </div>
-      <Suspense fallback={<p className="mt-6 text-sm opacity-70">กำลังโหลด…</p>}>
+    <section className="w-full">
+      <PageHeader
+        title="การจอง"
+        subtitle="ค้นหา ดูสถานะ รับชำระ และจัดการการจองทั้งหมด"
+        actions={<Link href="/admin/bookings/new" className="ad-btn-primary">+ สร้างการจอง</Link>}
+      />
+      <Suspense fallback={<p className="ad-empty">กำลังโหลด…</p>}>
         <Bookings searchParams={searchParams} />
       </Suspense>
     </section>
@@ -57,8 +57,7 @@ async function Bookings({ searchParams }: Pick<PageProps<"/admin/bookings">, "se
 
   return (
     <>
-      {(requests.length > 0 || notice) && <section id="delivery-requests" className="mt-5 rounded-lg border p-4">
-        <h2 className="text-lg font-semibold">คำขอจัดส่งจากเว็บ</h2>
+      {(requests.length > 0 || notice) && <section id="delivery-requests" className="ad-panel mb-4"><div className="ad-panel-head"><h2>คำขอจัดส่งจากเว็บ</h2><span className="ad-count ad-count-on">{requests.length}</span></div><div className="p-4">
         {notice && <p role="status" className="mt-1 text-sm">{notice}</p>}
         <ul className="mt-2 divide-y">
           {requests.map((r) => <li key={r.id} className="py-3 text-sm">
@@ -83,15 +82,15 @@ async function Bookings({ searchParams }: Pick<PageProps<"/admin/bookings">, "se
             </details>}
           </li>)}
         </ul>
-      </section>}
-      <form className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-end">
-        <label className="flex flex-col gap-1 text-sm">
-          ค้นหา
-          <input name="q" defaultValue={q} placeholder="เลขการจอง ชื่อ หรือเบอร์" className="rounded border px-3 py-2 text-base" />
+      </div></section>}
+      <form className="ad-filter">
+        <label className="ad-field ad-field-grow">
+          <span>ค้นหา</span>
+          <input name="q" defaultValue={q} placeholder="เลขการจอง ชื่อ หรือเบอร์โทร" className="ad-input" />
         </label>
-        <label className="flex flex-col gap-1 text-sm">
-          สถานะ
-          <select name="status" defaultValue={status ?? ""} className="rounded border px-3 py-2 text-base">
+        <label className="ad-field">
+          <span>สถานะ</span>
+          <select name="status" defaultValue={status ?? ""} className="ad-input">
             <option value="">ทุกสถานะ</option>
             {BOOKING_STATUSES.map((s) => (
               <option key={s.value} value={s.value}>
@@ -100,64 +99,54 @@ async function Bookings({ searchParams }: Pick<PageProps<"/admin/bookings">, "se
             ))}
           </select>
         </label>
-        <button type="submit" className="rounded border px-4 py-2 text-sm">
-          ค้นหา
-        </button>
-        {(q || status) && (
-          <Link href="/admin/bookings" className="px-2 py-2 text-sm underline">
-            ล้างตัวกรอง
-          </Link>
-        )}
+        <div className="ad-filter-actions">
+          <button type="submit" className="ad-btn-primary">ค้นหา</button>
+          {(q || status) && (
+            <Link href="/admin/bookings" className="ad-btn-ghost">ล้างตัวกรอง</Link>
+          )}
+        </div>
       </form>
 
-      <p className="mt-4 text-sm opacity-70">ทั้งหมด {bookings.length} รายการ</p>
+      <p className="ad-sub mb-2 mt-4">ทั้งหมด {bookings.length} รายการ</p>
       {bookings.length === 0 ? (
-        <p className="mt-4 rounded border border-dashed px-4 py-8 text-center text-sm opacity-70">
-          {q || status ? "ไม่พบการจองที่ตรงกับการค้นหา" : "ยังไม่มีการจอง — กด “+ สร้างการจอง” หรือเลือกวันในปฏิทิน"}
-        </p>
+        <div className="ad-panel"><p className="ad-empty">
+          {q || status ? "ไม่พบการจองที่ตรงกับการค้นหา" : "ยังไม่มีการจอง กด “+ สร้างการจอง” หรือเลือกวันในปฏิทิน"}
+        </p></div>
       ) : (
-        <ul className="mt-2 divide-y border-y">
-          {bookings.map((b) => {
-            const first = b.booking_items[0];
-            return (
-              <li key={b.id}>
-                <Link
-                  href={`/admin/bookings/${b.id}`}
-                  className="grid gap-1 px-1 py-3 text-sm hover:bg-black/5 sm:grid-cols-[9rem_1fr_9rem_10rem_8rem] sm:items-center sm:gap-4"
-                >
-                  <span className="font-mono font-semibold">{b.booking_number}</span>
-                  <span>
-                    {b.customers?.name || b.customers?.line_display_name || "—"}
-                    <span className="block text-xs opacity-60">
-                      {b.booking_items.map((i) => i.products?.product_code).join(", ")}
+        <div className="ad-panel">
+          <div className="ad-thead" aria-hidden="true">
+            <span>เลขการจอง</span><span>ลูกค้า / ชุด</span><span>วันเช่า</span><span>สถานะ</span><span>ชำระเงิน</span>
+          </div>
+          <ul className="ad-list">
+            {bookings.map((b) => {
+              const first = b.booking_items[0];
+              return (
+                <li key={b.id}>
+                  <Link href={`/admin/bookings/${b.id}`} className="ad-brow">
+                    <span className="ad-brow-no">{b.booking_number}</span>
+                    <span className="ad-brow-cust">
+                      <strong>{b.customers?.name || b.customers?.line_display_name || "—"}</strong>
+                      <span className="ad-muted">{b.booking_items.map((i) => i.products?.product_code).join(", ")}</span>
                     </span>
-                  </span>
-                  <span className="opacity-80">
-                    {first ? `${thaiShortDate(first.rental_start)} – ${thaiShortDate(first.rental_end)}` : "—"}
-                  </span>
-                  <span>
-                    {bookingStatusLabel(b.status)}
-                    {b.status === "cancelled" && b.cancel_reason === "payment_timeout" && (
-                      <span className="block text-xs opacity-60">หมดเวลาชำระ</span>
-                    )}
-                    {b.refund_owed > 0 && (
-                      <span className="block text-xs font-semibold text-red-700">
-                        ต้องคืนเงิน ฿{b.refund_owed.toLocaleString("th-TH")}
-                      </span>
-                    )}
-                    {b.status === "pending_payment" && (
-                      <span className="block text-xs text-amber-700">{deadlineText(b.minutes_left)}</span>
-                    )}
-                  </span>
-                  <span className="opacity-80">
-                    {PAYMENT[b.payment_status] ?? b.payment_status}
-                    <span className="block text-xs opacity-60">฿{Number(b.total_due ?? 0).toLocaleString("th-TH")}</span>
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+                    <span className="ad-brow-date">
+                      {first ? `${thaiShortDate(first.rental_start)} – ${thaiShortDate(first.rental_end)}` : "—"}
+                    </span>
+                    <span className="ad-brow-status">
+                      <StatusPill status={b.status} label={bookingStatusLabel(b.status)} />
+                      {b.status === "cancelled" && b.cancel_reason === "payment_timeout" && <span className="ad-muted">หมดเวลาชำระ</span>}
+                      {b.refund_owed > 0 && <span className="ad-tone-alert ad-small">ต้องคืนเงิน ฿{b.refund_owed.toLocaleString("th-TH")}</span>}
+                      {b.status === "pending_payment" && <span className="ad-tone-warn ad-small">{deadlineText(b.minutes_left)}</span>}
+                    </span>
+                    <span className="ad-brow-pay">
+                      <span>{PAYMENT[b.payment_status] ?? b.payment_status}</span>
+                      <span className="ad-muted">฿{Number(b.total_due ?? 0).toLocaleString("th-TH")}</span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       )}
     </>
   );

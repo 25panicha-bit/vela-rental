@@ -35,3 +35,89 @@
   .ad-tabbar a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;color:#6b5a5d;text-decoration:none;font-size:13px;font-weight:500}
   .ad-tabbar a[aria-current=page]{color:#6a0610;background:#f6e9ea;font-weight:650}
 }
+
+/* ===== ชุดสไตล์หลังบ้านใหม่ (ใช้ร่วมทุกหน้า) ===== */
+.ad-page-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:22px}
+.ad-sub{margin:4px 0 0;color:#7d6a6d;font-size:14px}
+.ad-page-actions{display:flex;gap:8px;flex-wrap:wrap}
+.ad-muted{color:#8b7a7d;font-weight:400}
+.ad-empty{margin:0;padding:22px 16px;text-align:center;color:#8b7a7d;font-size:14px}
+.ad-btn-primary{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 18px;border-radius:10px;background:#6a0610;color:#fff!important;font-weight:600;text-decoration:none!important;border:0}
+.ad-btn-ghost{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid #d9d0cb;background:#fff;color:#3d2a2d!important;text-decoration:none!important;font-weight:500}
+
+.ad-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.ad-stat{display:block;background:#fff;border:1px solid #e9e3de;border-radius:14px;padding:16px 18px;text-decoration:none!important;color:inherit}
+.ad-stat:hover{border-color:#cdbfb9}
+.ad-stat-label{margin:0;font-size:13px;color:#7d6a6d}
+.ad-stat-value{margin:6px 0 0;font-size:32px;font-weight:650;line-height:1.1;letter-spacing:-.02em}
+.ad-stat-hint{margin:6px 0 0;font-size:12px;color:#9b8c8f}
+.ad-tone-alert{color:#a3121f}
+.ad-tone-warn{color:#9a5b00}
+.ad-tone-ok{color:#1f6b3a}
+.ad-tone-neutral{color:#2a1a1d}
+
+.ad-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.ad-panel{background:#fff;border:1px solid #e9e3de;border-radius:14px;margin-bottom:14px;overflow:hidden;scroll-margin-top:90px}
+.ad-grid-2 .ad-panel{margin-bottom:0}
+.ad-panel-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #efe9e4}
+.ad-panel-head h2{margin:0;font-size:16px;font-weight:600}
+.ad-count{min-width:28px;text-align:center;padding:2px 8px;border-radius:999px;background:#f1ece8;color:#8b7a7d;font-size:13px;font-weight:600}
+.ad-count-on{background:#6a0610;color:#fff}
+.ad-list{display:flex;flex-direction:column}
+.ad-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px;border-bottom:1px solid #f2ede9;text-decoration:none!important;color:inherit}
+.ad-row:last-child{border-bottom:0}
+.ad-row:hover{background:#faf7f5}
+.ad-row-main{min-width:0}
+.ad-row-title{margin:0;font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ad-row-meta{margin:2px 0 0;font-size:13px;color:#8b7a7d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ad-row-side{flex:0 0 auto;text-align:right;font-size:13px}
+.ad-note{font-weight:600}
+
+.ad-pill{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.ad-pill-warn{background:#fff3dc;color:#8a5200}
+.ad-pill-info{background:#e7f0fb;color:#1f4f8a}
+.ad-pill-ok{background:#e4f3ea;color:#1f6b3a}
+.ad-pill-muted{background:#f1ece8;color:#7d6a6d}
+
+.ad-quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.ad-quick{display:block;background:#fff;border:1px solid #e9e3de;border-radius:14px;padding:16px 18px;text-decoration:none!important;color:inherit}
+.ad-quick:hover{border-color:#cdbfb9}
+.ad-quick-title{margin:0 0 4px;font-weight:600}
+
+@media (max-width:900px){
+  .ad-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .ad-stat-value{font-size:26px}
+  .ad-grid-2,.ad-quick-grid{grid-template-columns:1fr}
+  .ad-grid-2{gap:12px}
+  .ad-row{padding:12px 14px}
+}
+
+/* ===== ฟอร์มค้นหา + ตารางการจอง ===== */
+.ad-filter{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;background:#fff;border:1px solid #e9e3de;border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.ad-field{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#6b5a5d;min-width:180px}
+.ad-field-grow{flex:1 1 260px}
+.ad-input{width:100%;min-height:42px;border:1px solid #d9d0cb;border-radius:10px;padding:8px 12px;font-size:15px;background:#fff;color:#2a1a1d}
+.ad-input:focus{outline:2px solid #6a0610;outline-offset:1px;border-color:transparent}
+.ad-filter-actions{display:flex;gap:8px;align-items:center}
+.ad-small{display:block;font-size:12px;margin-top:2px}
+.ad-thead,.ad-brow{display:grid;grid-template-columns:150px minmax(0,1.3fr) 170px 190px 150px;gap:14px;align-items:center;padding:12px 18px}
+.ad-thead{font-size:12px;color:#8b7a7d;background:#faf7f5;border-bottom:1px solid #efe9e4;letter-spacing:.02em}
+.ad-brow{border-bottom:1px solid #f2ede9;text-decoration:none!important;color:inherit;font-size:14px}
+.ad-brow:hover{background:#faf7f5}
+.ad-brow-no{font-family:ui-monospace,monospace;font-weight:600;font-size:13px}
+.ad-brow-cust{display:flex;flex-direction:column;min-width:0}
+.ad-brow-cust strong{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ad-brow-cust .ad-muted{font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ad-brow-date{color:#4a3a3d}
+.ad-brow-status{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.ad-brow-pay{display:flex;flex-direction:column;font-size:14px}
+@media (max-width:900px){
+  .ad-thead{display:none}
+  .ad-brow{grid-template-columns:1fr auto;gap:6px 12px;padding:14px}
+  .ad-brow-date{grid-column:1 / -1;order:3;font-size:13px}
+  .ad-brow-pay{text-align:right}
+  .ad-filter{padding:12px}
+  .ad-field{min-width:0;width:100%}
+  .ad-filter-actions{width:100%}
+  .ad-filter-actions .ad-btn-primary{flex:1}
+}
