@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { Legend, MonthView, WeekView } from "@/components/admin/CalendarViews";
 import AdminAvailabilityDialog from "@/components/admin/AdminAvailabilityDialog";
 import CalendarTimeline from "@/components/admin/CalendarTimeline";
+import CampaignPanel from "@/components/admin/CampaignPanel";
 import { PageHeader } from "@/components/admin/ui";
 import { BOOKING_WINDOW_DAYS, getTransitByMethod } from "@/lib/availability/service";
 import { buildCalendarEntries } from "@/lib/calendar/entries";
@@ -101,6 +102,8 @@ async function Calendar({ searchParams }: Pick<PageProps<"/admin/calendar">, "se
           </Link>
         ))}
       </div>
+
+      <CampaignPanel today={today} />
 
       <CalendarTimeline items={timelineData.items} start={tlStart} today={today} />
 

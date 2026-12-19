@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap");
 /* หลังบ้านแบบแดชบอร์ด: แถบซ้ายคงที่ + พื้นที่ทำงานขาวเทา · มือถือใช้แถบล่าง */
 .ad-shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100dvh;background:#eaf4f1;color:#17383e;font-family:ui-sans-serif,system-ui,"Noto Sans Thai","Sarabun",sans-serif;font-size:15px;line-height:1.5}
 .ad-shell *{box-sizing:border-box}
@@ -204,3 +205,43 @@
 .ad-cal-chip.bg-gray-100{background:#eef1f0!important;color:#5b6b6c!important}
 .ad-cal-chip.bg-sky-50{background:#e6f3f8!important;color:#24617a!important}
 .ad-cal-chip.bg-purple-100{background:#ece4f8!important;color:#5a3d8a!important}
+
+/* ===== ปฏิทินโทนใหม่: ฟอนต์ Prompt + แถบ Gantt สีอ่อน ===== */
+.ad-shell{font-family:"Prompt","Noto Sans Thai",ui-sans-serif,system-ui,sans-serif;letter-spacing:.005em}
+.ad-timeline,.ad-campaign{background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.75);border-radius:22px;padding:20px 22px;margin-bottom:16px;box-shadow:0 10px 36px rgba(30,80,85,.08)}
+.ad-timeline-head,.ad-campaign-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.ad-timeline-head h2,.ad-campaign-head h2{margin:0;font-size:17px;font-weight:500;color:#17383e}
+.ad-timeline-head p{margin:2px 0 0;font-size:12.5px}
+.ad-tl-legend{display:flex;flex-wrap:wrap;gap:12px;list-style:none;margin:0;padding:0;font-size:12px;color:#6b8a8c}
+.ad-tl-legend li{display:flex;align-items:center;gap:6px}
+.ad-dot{display:inline-block;width:10px;height:10px;border-radius:99px}
+/* สีแถบ: โทนอินสตาแกรม (ทีลเข้ม / พีช / มินต์ / ม่วงอ่อน) */
+.ad-tl-pending_payment,.ad-dot.ad-tl-pending_payment{background:#f4a58a}
+.ad-tl-confirmed,.ad-dot.ad-tl-confirmed{background:#9fd3c3}
+.ad-tl-active,.ad-dot.ad-tl-active{background:#2c6b70}
+.ad-tl-completed,.ad-dot.ad-tl-completed{background:#d9cfe8}
+.ad-gantt{display:grid;gap:6px 8px;align-items:center;min-width:960px;position:relative}
+.ad-gantt-corner{font-size:12px;color:#8aa3a3;padding-bottom:6px}
+.ad-gantt-day{display:flex;flex-direction:column;align-items:center;font-size:11.5px;color:#8aa3a3;padding-bottom:6px;border-bottom:1px solid rgba(35,85,90,.08)}
+.ad-gantt-day b{font-size:14px;font-weight:500;color:#17383e;margin-top:1px}
+.ad-gantt-today b{background:#f4a58a;color:#fff;border-radius:99px;padding:0 8px;line-height:22px}
+.ad-gantt-name{min-width:0;padding:6px 0;overflow:hidden}
+.ad-gantt-name b{display:block;font-size:13px;font-weight:500;color:#17383e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ad-gantt-name span{display:block;font-size:11.5px;color:#8aa3a3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ad-gantt-track{position:relative;height:48px;border-radius:14px;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/14 - 1px),rgba(35,85,90,.07) calc(100%/14 - 1px) calc(100%/14));}
+.ad-gantt-line{position:absolute;top:-4px;bottom:-4px;width:0;border-left:1.5px dashed #f4a58a;z-index:1}
+.ad-gantt-bar{position:absolute;top:6px;bottom:6px;border-radius:12px;padding:4px 12px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;color:#17383e;z-index:2;box-shadow:0 2px 8px rgba(20,60,60,.08)}
+.ad-gantt-bar.ad-tl-active{color:#fff}
+.ad-gantt-bar span{font-size:12.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ad-gantt-bar em{font-style:normal;font-size:10.5px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ad-gantt-empty{grid-column:1 / -1}
+/* แคมเปญ / วันสำคัญ */
+.ad-campaign-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.ad-camp{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:#fff;border:1px solid rgba(35,85,90,.07)}
+.ad-camp-holiday{background:linear-gradient(135deg,#fff 0%,#fdeee8 100%)}
+.ad-camp-festival{background:linear-gradient(135deg,#fff 0%,#e8f4f0 100%)}
+.ad-camp-date{flex:none;font-size:12px;font-weight:500;color:#2c6b70;background:#e4f2ee;border-radius:10px;padding:4px 9px;white-space:nowrap}
+.ad-camp-name{margin:0;font-size:14px;font-weight:500;color:#17383e}
+.ad-camp-idea{margin:2px 0 0;font-size:12.5px;color:#6b8a8c;line-height:1.5}
+/* ปฏิทินเดือนและชิป ใช้ฟอนต์เดียวกัน */
+.ad-main .ad-cal-grid,.ad-main .ad-cal-chip{font-family:inherit}
