@@ -62,7 +62,7 @@ export async function requestPasswordReset(
 
   const supabase = await createSupabaseServerClient();
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: `${origin}/auth/callback?next=/admin/reset-password`,
+    redirectTo: `${origin}/auth/confirm?next=/admin/reset-password`,
   });
   if (error?.status === 429) {
     return { error: "ส่งคำขอบ่อยเกินไป กรุณารอสักครู่แล้วลองใหม่" };
