@@ -18,9 +18,6 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
           <Link href="/admin" aria-label="หน้าหลังบ้าน" className="ad-brand">
             <Image src="/wix/logo.png" alt="Vela Wardrobe" width={150} height={44} priority />
           </Link>
-          <div className="ad-topbar-actions">
-            <Link href="/admin/bookings/new" className="ad-btn-primary">+ สร้างการจอง</Link>
-          </div>
         </header>
         <main className="ad-main">{children}</main>
       </div>
